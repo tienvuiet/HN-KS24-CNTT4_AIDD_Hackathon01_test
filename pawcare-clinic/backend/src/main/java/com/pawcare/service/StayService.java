@@ -148,8 +148,8 @@ public class StayService {
     }
     try {
       LocalDate date = LocalDate.parse(rawDate);
-      if (date.getYear() < 1000) {
-        throw badRequest("Năm phải từ 1000 đến 9999");
+      if (date.getYear() < 1) {
+        throw badRequest("Năm phải từ 0001 đến 9999");
       }
       return date;
     } catch (DateTimeParseException exception) {

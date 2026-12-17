@@ -10,8 +10,8 @@ async function api(path, options = {}) {
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
   });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Yêu cầu thất bại.");
+  const data = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
+  if (!response.ok || data === null) throw new Error(data?.error || `Yêu cầu thất bại (HTTP ${response.status}).`);
   return data;
 }
 
